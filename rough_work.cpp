@@ -7,6 +7,7 @@ using namespace std;
 
 typedef long long ll;
 typedef unsigned long long ull;
+typedef unsigned __int128 u128;
 typedef long double ld;
 typedef pair<int, int> pii;
 typedef pair<ll, ll> pll;
@@ -151,7 +152,7 @@ set<long long> getPrimeFactors(long long n) {
     }
     if(n>2){factors.push_back(n);}
     set<long long>val;
-    for(int i=0;i<factors.size();i++){
+    for(int i=0;i<(int)factors.size();i++){
         val.insert(factors[i]);
     }
     return val;
@@ -174,25 +175,57 @@ const int dy8[] = {-1, 0, 1, -1, 1, -1, 0, 1};
 // ======================
 
 void solve() {
-
+    
 }
 
 int main() {
     fast_io;
-
     int t = 1;
     cin >> t;  // Uncomment for multiple test cases
-    
     while (t--) {
         solve();
     }
-    
     return 0;
 }
 
 // ====================
 // ADDITIONAL UTILITY TEMPLATES
 // ====================
+
+/*
+class FenwickTree {
+private:
+    int n;
+    std::vector<long long> tree;
+
+public:
+    // 1-indexed array initialized to 0
+    FenwickTree(int size) : n(size), tree(size + 1, 0) {}
+
+    // Adds 'delta' to element at index i (1-indexed)
+    void add(int i, long long delta) {
+        while (i <= n) {
+            tree[i] += delta;
+            i += i & -i; // Jump to next covering range
+        }
+    }
+
+    // Returns sum of elements from index 1 to i
+    long long prefix_sum(int i) const {
+        long long total = 0;
+        while (i > 0) {
+            total += tree[i];
+            i -= i & -i; // Strip lowest set bit
+        }
+        return total;
+    }
+
+    // Returns sum of elements from left to right (inclusive)
+    long long range_sum(int left, int right) const {
+        prefix_sum(right) - prefix_sum(left - 1);
+    }
+};
+*/
 
 /*
 // Segment Tree Template (uncomment when needed)

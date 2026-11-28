@@ -135,15 +135,27 @@ const int dy8[] = {-1, 0, 1, -1, 1, -1, 0, 1};
 // MAIN FUNCTION TEMPLATE
 // ====================
 void solve() {
-    // Your solution code goes here
-
+    ll n,k;
+    cin>>n>>k;
+    vector<int>div;
+    for(int i=1;i<=sqrt(n);i++){
+        if((n%i)==0){div.push_back(i);div.push_back(n/i);}
+    }
+    sort(div.begin(),div.end());
+    k--;
+    if(k+1>div.size()){
+        cout<<-1<<endl;
+        return;
+    }
+    cout<<div[k]<<endl;
+    return;
 }
 
 int main() {
     fast_io;
     
     int t = 1;
-    // cin >> t;  // Uncomment for multiple test cases
+    //cin >> t;  // Uncomment for multiple test cases
     
     while (t--) {
         solve();

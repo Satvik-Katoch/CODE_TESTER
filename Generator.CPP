@@ -95,23 +95,25 @@ int main(int argc, char* argv[]) {
     // ---------------------------------------------------------
 
     // Example: Generate N (1 to 10)
-    int n = rnd.next(1, 10); 
-    cout << n << "\n";
+    long long n = rnd.next(1, 1e3); 
+    long long k = rnd.next(1,1e2);
+    cout<<n<<" "<<k<<endl;
+    // cout << n << "\n";
 
-    // Example: Generate Array of size N with values between -100 and 100
-    // Using wnext to skew numbers towards the boundaries (more likely to find bugs!)
-    vector<long long> arr(n);
-    for(int i=0; i<n; ++i) {
-        // Randomly decide to pick a normal number or a skewed number
-        if (rnd.next(0, 1) == 0) {
-            arr[i] = rnd.next(-100, 100); 
-        } else {
-            // Skew towards max (100)
-            arr[i] = rnd.wnext(201, 10) - 100; 
-        }
-    }
+    // // Example: Generate Array of size N with values between -100 and 100
+    // // Using wnext to skew numbers towards the boundaries (more likely to find bugs!)
+    // vector<long long> arr(n);
+    // for(int i=0; i<n; ++i) {
+    //     // Randomly decide to pick a normal number or a skewed number
+    //     if (rnd.next(0, 1) == 0) {
+    //         arr[i] = rnd.next(1, 1000000); 
+    //     } else {
+    //         // Skew towards max (100)
+    //         arr[i] = rnd.wnext(201, 10) - 100; 
+    //     }
+    // }
 
-    rnd.println(arr);
+    // rnd.println(arr);
 
     return 0;
 }

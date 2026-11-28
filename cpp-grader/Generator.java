@@ -119,19 +119,19 @@ public class Generator {
         int n = rnd.nextInt(1, 10);
         System.out.println(n);
 
-        // Example: Generate Array of size N with values between -100 and 100
-        // Using wnext to skew numbers towards the boundaries (more likely to find bugs!)
-        long[] arr = new long[n];
-        for (int i = 0; i < n; ++i) {
-            // Randomly decide to pick a normal number or a skewed number
-            if (rnd.nextInt(0, 1) == 0) {
-                arr[i] = rnd.next(1, 1000000);
-            } else {
-                // Skew towards max (100)
-                arr[i] = rnd.wnext(201, 10) - 100;
-            }
-        }
+        // // Example: Generate Array of size N with values between -100 and 100
+        // // Using wnext to skew numbers towards the boundaries (more likely to find bugs!)
+        // long[] arr = new long[n];
+        // for (int i = 0; i < n; ++i) {
+        //     // Randomly decide to pick a normal number or a skewed number
+        //     if (rnd.nextInt(0, 1) == 0) {
+        //         arr[i] = rnd.next(1, 1000000);
+        //     } else {
+        //         // Skew towards max (100)
+        //         arr[i] = rnd.wnext(201, 10) - 100;
+        //     }
+        // }
 
-        rnd.println(arr);
+        // rnd.println(arr);
     }
 }
